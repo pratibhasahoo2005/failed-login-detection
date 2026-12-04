@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Advanced Mini SOC Dashboard</title>
+<style>
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+}
+h1 { color: #38bdf8; }
+.subtitle { color: #94a3b8; }
+.cards {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+.card {
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 12px;
+    min-width: 160px;
+    flex: 1;
+}
+.number {
+    font-size: 32px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #1e293b;
+    margin-top: 20px;
+}
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+th { color: #38bdf8; }
+.high { color: #f87171; font-weight: bold; }
+.medium { color: #fbbf24; font-weight: bold; }
+.low { color: #4ade80; font-weight: bold; }
+.footer {
+    color: #94a3b8;
+    margin-top: 30px;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<h1>ADVANCED MINI SOC DASHBOARD</h1>
+<p class="subtitle">Authentication Log Monitoring and Threat Analysis</p>
+
+<div class="cards">
+    <div class="card">Total Events
+        <div class="number">8</div>
+    </div>
+    <div class="card">Failed Logins
+        <div class="number">5</div>
+    </div>
+    <div class="card">Successful Logins
+        <div class="number">3</div>
+    </div>
+</div>
+
+<h2>IP-Based Risk Analysis</h2>
+
+<table>
+<tr>
+    <th>Source IP</th>
+    <th>Failed Logins</th>
+    <th>Successful Logins</th>
+    <th>Risk Severity</th>
+</tr>
+
+    <tr>
+        <td>192.0.2.10</td>
+        <td>4</td>
+        <td>1</td>
+        <td class="high">HIGH</td>
+    </tr>
+    
+    <tr>
+        <td>192.0.2.20</td>
+        <td>0</td>
+        <td>1</td>
+        <td class="low">LOW</td>
+    </tr>
+    
+    <tr>
+        <td>192.0.2.30</td>
+        <td>0</td>
+        <td>1</td>
+        <td class="low">LOW</td>
+    </tr>
+    
+    <tr>
+        <td>192.0.2.40</td>
+        <td>1</td>
+        <td>0</td>
+        <td class="low">LOW</td>
+    </tr>
+    
+</table>
+
+<p class="footer">
+Mini SOC Project | Python Authentication Log Analyzer
+</p>
+
+</body>
+</html>

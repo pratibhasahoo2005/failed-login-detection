@@ -1,0 +1,22 @@
+===== MINI SOC LOGIN ANALYZER =====
+
+ALERT: Possible Brute Force Activity
+Source IP: 192.0.2.10
+Failed Attempts: 4
+
+===== TIME-BASED DETECTION =====
+TIME-BASED ALERT: Repeated failures within 5 minutes
+Source IP: 192.0.2.10
+Failed Attempts in Window: 4
+
+===== LOGIN INVESTIGATION =====
+INVESTIGATE: Success after repeated failures
+Source IP: 192.0.2.10
+Failed Attempts: 4
+Successful Logins: 1
+
+===== RISK SEVERITY CLASSIFICATION =====
+Source IP: 192.0.2.10
+Risk Severity: HIGH
+Source IP: 192.0.2.40
+Risk Severity: LOW

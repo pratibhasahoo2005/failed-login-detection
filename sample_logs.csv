@@ -1,0 +1,9 @@
+time,username,source_ip,result
+10:01,admin,192.0.2.10,Failed
+10:02,admin,192.0.2.10,Failed
+10:03,admin,192.0.2.10,Failed
+10:04,admin,192.0.2.10,Failed
+10:05,analyst,192.0.2.20,Success
+10:06,admin,192.0.2.10,Success
+10:07,user1,192.0.2.30,Success
+10:08,user2,192.0.2.40,Failed
