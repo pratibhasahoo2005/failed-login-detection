@@ -1,48 +1,104 @@
-Failed Login Detection — Beginner SOC Project
+Advanced Mini SOC – Authentication Log Analyzer
 
-1. Objective
+A Python-based beginner-friendly Security Operations Center (SOC) project that analyzes authentication logs, detects suspicious login patterns, classifies risk severity, and generates security alerts.
 
-The objective of this project is to understand how a SOC Analyst identifies repeated failed login attempts that may indicate a brute-force attack.
+Project Overview
 
-2. What Is a Failed Login?
+This project simulates a basic SOC monitoring workflow by analyzing authentication log data and identifying potentially suspicious login activities.
 
-A failed login occurs when a user cannot authenticate successfully. Multiple failures in a short period may indicate incorrect passwords or a possible attack.
+It detects repeated failed login attempts, performs time-based analysis, investigates login patterns, and generates an HTML dashboard for security monitoring.
 
-3. Sample Log Data
+Project Objectives
 
-| Time  | Username | Source IP   | Result  |
-|-------|----------|-------------|---------|
-| 10:01 | admin    | 192.0.2.10  | Failed  |
-| 10:02 | admin    | 192.0.2.10  | Failed  |
-| 10:03 | admin    | 192.0.2.10  | Failed  |
-| 10:05 | analyst  | 192.0.2.20  | Success |
+- Detect repeated failed login attempts.
+- Identify suspicious login patterns within a 5-minute window.
+- Investigate successful logins associated with repeated failures.
+- Classify IP-based activity into HIGH, MEDIUM, and LOW risk.
+- Generate security alerts and investigation reports.
+- Visualize authentication activity through an HTML dashboard.
 
-These are fictional examples using documentation-only IP addresses.
+Key Features
 
-4. Detection
+1. Failed Login Detection: Identifies IP addresses with repeated failed login attempts.
+2. Time-Based Detection: Detects three or more failed attempts within a 5-minute window.
+3. Login Investigation: Identifies IP addresses with both repeated failures and successful logins.
+4. Risk Severity Classification: Assigns HIGH, MEDIUM, or LOW severity using project-defined rules.
+5. Alert Generation: Saves detection results in "alerts.txt".
+6. SOC Dashboard: Displays total events, failed logins, successful logins, IP activity, and risk severity.
+7. MITRE ATT&CK Mapping: Maps the brute-force detection concept to MITRE ATT&CK technique T1110.
 
-Three failed login attempts for the same username from the same IP within a short period could trigger an alert for investigation.
+Technologies Used
 
-5. Investigation
+- Python
+- CSV
+- HTML
+- CSS
+- Visual Studio Code
+- GitHub
+- GitHub Pages
+- MITRE ATT&CK Framework
 
-A SOC Analyst should:
+Project Structure
 
-- Check the number and timing of failed attempts.
-- Review the source IP and targeted account.
-- Check whether a successful login followed the failures.
-- Correlate events with other security logs.
+failed-login-detection/
+├── dashboard.html
+├── dashboard.py
+├── detect.py
+├── sample_logs.csv
+├── alerts.txt
+├── investigation_report.md
+├── mitre_mapping.md
+└── README.md
 
-6. Mitigation
+How to Run the Project
 
-- Apply rate limiting and appropriate account lockout policies.
-- Enable multi-factor authentication (MFA).
-- Monitor authentication logs and alert on suspicious patterns.
-- Block a source IP only when justified by investigation and security policy.
+1. Install Python on your computer.
+2. Download or clone this repository.
+3. Open the project folder in VS Code.
+4. Run the detection script:
 
-7. Learning Outcome
+python detect.py
 
-This project demonstrates beginner-level understanding of authentication logs, brute-force indicators, alert investigation, and defensive security controls.
+5. Generate the dashboard:
 
-Disclaimer
+python dashboard.py
 
-This is a learning project using fictional sample data. No real systems were accessed or tested.
+6. Open "dashboard.html" in your web browser.
+
+Sample Detection Results
+
+Source IP| Failed Attempts| Successful Logins| Risk
+192.0.2.10| 4| 1| HIGH
+192.0.2.20| 0| 1| LOW
+192.0.2.30| 0| 1| LOW
+192.0.2.40| 1| 0| LOW
+
+Live SOC Dashboard
+
+"View Live SOC Dashboard" (https://pratibhasahoo2005.github.io/failed-login-detection/dashboard.html)
+
+MITRE ATT&CK Mapping
+
+- Tactic: Credential Access
+- Technique: T1110 – Brute Force
+
+Learning Outcomes
+
+- Understanding authentication log analysis.
+- Learning basic SOC detection techniques.
+- Identifying suspicious login patterns.
+- Understanding IP-based risk classification.
+- Generating security alerts and investigation reports.
+- Building a basic security monitoring dashboard.
+
+Project Limitations
+
+This is an educational project that uses synthetic sample log data. Its detection rules are basic and do not confirm that an actual attack has occurred. It is not a production-ready SIEM solution.
+
+Author
+
+Pratibha Sahoo
+
+Cybersecurity Learner | Aspiring SOC Analyst
+
+GitHub: "pratibhasahoo2005" (https://github.com/pratibhasahoo2005)
